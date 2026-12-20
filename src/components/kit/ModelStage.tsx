@@ -38,6 +38,8 @@ type Store = {
   stage: HTMLElement | null;
   view: string;
   ready: () => void;
+  hoverExplode: number;
+  hovered: boolean;
 };
 type Finish = { color?: string; metalness?: number; roughness?: number };
 type Finishes = Record<string, Finish>;
@@ -617,7 +619,14 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
     const depth = Math.max(0.5, radius - z);
     const upp = (2 * depth * Math.tan((fov * DEG) / 2)) / vh;
 
-    const E = pose.explode;
+    const spot = vw < 880 ? (motion?.sm ?? FIXED_SM) : (motion?.lg ?? FIXED_LG);
+    const modelCenterX = (spot.x - 0.5) * 2;
+    const modelCenterY = (0.5 - spot.y) * 2;
+    const distToModel = Math.hypot(store.px - modelCenterX, store.py - modelCenterY);
+    const isGoldHovered = distToModel < 0.55 || store.hovered;
+    store.hoverExplode += ((isGoldHovered ? 0.95 : 0) - store.hoverExplode) * (1 - Math.exp(-dt * 6));
+    if (Math.abs((isGoldHovered ? 0.95 : 0) - store.hoverExplode) > 0.002) moving = true;
+    const E = Math.max(pose.explode, store.hoverExplode);
     if (motion) {
       store.vx += ((store.tx - store.px) * 40 - store.vx * 9) * dt;
       store.vy += ((store.ty - store.py) * 40 - store.vy * 9) * dt;
@@ -769,7 +778,7 @@ export default function ModelStage({ src = DEFAULT_SRC, model, node, size = 2.26
   hide ??= watch ? WATCH_HIDE : NO_HIDE;
   const ready = useWebildHold();
   const store = useMemo<Store>(
-    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", ready }),
+    () => ({ keys: [], parts: [], smooth: typeof window === "undefined" ? 0 : window.scrollY, focus: 0, introStart: skipIntro ? -10 : null, px: 0, py: 0, tx: 0, ty: 0, vx: 0, vy: 0, spin: 0, size: 1, wide: 1, tall: 1, max: 1, found: null, hides: [], shown: 1, stage: null, view: "", ready, hoverExplode: 0, hovered: false }),
     [ready, skipIntro],
   );
   const { sm: fixedSm, scroll, ...fixedLg } = fixed ?? {};

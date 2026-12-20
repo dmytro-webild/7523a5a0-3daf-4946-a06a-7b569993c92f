@@ -15,30 +15,31 @@
   --secondary-cta-text: #1f3b35;
   --background-accent: #1f3b35;
 
-  --background: #f4f2ed;
-  --foreground: #616e68;
-  --card: #f3f0eb;
-  --card-foreground: var(--foreground);
+  --background: #f7f5f0;
+  --foreground: #12201b;
+  --card: #f2efe8;
+  --card-foreground: #12201b;
   --popover: var(--card);
   --popover-foreground: var(--foreground);
   --primary: var(--primary-cta);
   --primary-foreground: var(--primary-cta-text);
   --secondary: var(--secondary-cta);
   --secondary-foreground: var(--secondary-cta-text);
-  --muted: #f3f0eb;
-  --muted-foreground: #6e6c64;
+  --muted: #eae7e0;
+  --muted-foreground: #344840;
   --accent: var(--background-accent);
   --accent-foreground: #f7f5f0;
   --deep: #1f3b35;
   --deep-foreground: #f7f5f0;
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --border: #eeebe5;
-  --input: #eeebe5;
+  --border: #dcd8ce;
+  --input: #dcd8ce;
   --ring: var(--primary-cta);
-  --tint-1: #e0ddd5;
-  --tint-2: #e6e4dd;
-  --tint-3: #eceae4;
+  --tint-1: #c9c5b9;
+  --tint-2: #d8d4c9;
+  --tint-3: #e6e2d7;
+  --photo-saturate: 1.0;
   --backdrop-shade: 0 0 0;
   --backdrop-light:
     radial-gradient(ellipse 55% 95% at 100% 0%, rgb(var(--backdrop-shade) / calc(0.3 * var(--backdrop-strength, 1))) 0%, rgb(var(--backdrop-shade) / calc(0.08 * var(--backdrop-strength, 1))) 60%, transparent 100%),

@@ -37,7 +37,6 @@ function LetterTitle({ title }: { title: string }) {
   const inView = useInView(ref, { once: true, margin: "0px 0px 0px 0px" });
   const show = reduce || inView;
   const words = title.split(/\s+/).filter(Boolean);
-  const total = Math.max(1, title.replace(/\s/g, "").length);
   let index = 0;
 
   return (
@@ -47,12 +46,10 @@ function LetterTitle({ title }: { title: string }) {
         <div key={wi} aria-hidden="true" className="flex max-w-full flex-wrap">
           {Array.from(word).map((char) => {
             const i = index++;
-            const mix = Math.round(78 - (i / Math.max(1, total - 1)) * 62);
             return (
               <motion.div
                 key={i}
-                className="inline-block"
-                style={{ color: `color-mix(in srgb, var(--foreground) ${mix}%, var(--tint-3))` }}
+                className="inline-block text-foreground"
                 initial={reduce ? false : { y: "-50%", opacity: 0 }}
                 animate={show ? { y: "0%", opacity: 1 } : { y: "-50%", opacity: 0 }}
                 transition={{ duration: 1, ease: EASE, delay: i * 0.04 }}
@@ -130,7 +127,7 @@ const FaqTrackedRows = ({
             <path fill="currentColor" d="M8 3.5v1H0v-1z" />
           </svg>
         </motion.div>
-        <motion.p {...fade(0.1)} aria-hidden={counter ? undefined : true} className="mt-[clamp(0.5rem,0.8vw,0.75rem)] text-[length:var(--text-label)] leading-none tabular-nums text-foreground/40">
+        <motion.p {...fade(0.1)} aria-hidden={counter ? undefined : true} className="mt-[clamp(0.5rem,0.8vw,0.75rem)] text-[length:var(--text-label)] leading-none tabular-nums text-foreground/75 font-medium">
           {counter ?? `01 / ${String(items.length).padStart(2, "0")}`}
         </motion.p>
         {script && (
@@ -160,8 +157,8 @@ const FaqTrackedRows = ({
                   onClick={() => setOpen(isOpen ? null : index)}
                   className="grid w-full cursor-pointer grid-cols-[2.25rem_minmax(0,1fr)_auto] items-baseline gap-x-[var(--gap)] py-[clamp(1rem,1.4vw,1.25rem)] text-left"
                 >
-                  <p aria-hidden="true" className="text-[length:var(--text-label)] leading-none tabular-nums text-foreground/40">{String(index + 1).padStart(2, "0")}</p>
-                  <p className="text-balance text-[length:var(--text-body)] leading-[1.3] [overflow-wrap:anywhere]">{item.question}</p>
+                  <p aria-hidden="true" className="text-[length:var(--text-label)] leading-none tabular-nums text-foreground/75 font-medium">{String(index + 1).padStart(2, "0")}</p>
+                  <p className="text-balance text-[length:var(--text-body)] font-medium leading-[1.3] [overflow-wrap:anywhere]">{item.question}</p>
                   <svg
                     aria-hidden="true"
                     width="11"
@@ -184,7 +181,7 @@ const FaqTrackedRows = ({
                       transition={{ duration: kit.base, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-[clamp(1.25rem,1.8vw,1.75rem)] pl-[calc(2.25rem+var(--gap))] pr-[calc(11px+var(--gap))] text-[length:var(--text-small)] leading-[1.5] text-foreground/70">
+                      <p className="pb-[clamp(1.25rem,1.8vw,1.75rem)] pl-[calc(2.25rem+var(--gap))] pr-[calc(11px+var(--gap))] text-[length:var(--text-small)] leading-[1.5] text-foreground/90">
                         {item.answer}
                       </p>
                     </motion.div>

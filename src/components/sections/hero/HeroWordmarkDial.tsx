@@ -135,10 +135,7 @@ const HeroWordmarkDial = ({
                   initial={reduce ? false : { y: "150%" }}
                   animate={show({ y: "0%" })}
                   transition={{ duration: 1.2, ease: EXPO, delay: d + 0.15 + (w * 2 + i) * 0.06 }}
-                  className={cn(
-                    "whitespace-pre",
-                    w > 0 && "bg-[linear-gradient(100deg,color-mix(in_srgb,var(--foreground)_72%,var(--background)),var(--foreground)_70%)] bg-clip-text text-transparent",
-                  )}
+                  className="whitespace-pre text-foreground"
                 >
                   {char}
                 </motion.div>
@@ -159,7 +156,7 @@ const HeroWordmarkDial = ({
         <WatchProductPhoto
           imageSrc={productImageSrc}
           imageAlt={productImageAlt}
-          className="pointer-events-none absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] w-auto -translate-x-1/2 -translate-y-1/2 rounded-none lg:h-[calc(var(--dial)*0.66)]"
+          className="pointer-events-auto absolute left-1/2 top-1/2 z-20 aspect-[5/8] h-[calc(var(--dial)*0.52)] w-auto -translate-x-1/2 -translate-y-1/2 rounded-none lg:h-[calc(var(--dial)*0.66)]"
         />
       )}
 
@@ -170,12 +167,12 @@ const HeroWordmarkDial = ({
         className="absolute bottom-[1.25rem] left-[var(--gutter)] z-30 flex flex-col lg:bottom-[2rem] lg:flex-row lg:items-end lg:gap-[8.5vw]"
       >
         <div className="text-[length:clamp(var(--text-label),0.8333vw,var(--text-small))] leading-[1.3]">
-          <p className="text-foreground/40">{colorLabel}</p>
-          <p className="whitespace-nowrap">{items[0]?.name}</p>
+          <p className="text-foreground/75 font-medium">{colorLabel}</p>
+          <p className="whitespace-nowrap font-semibold">{items[0]?.name}</p>
         </div>
         <div className="mt-[0.875rem] whitespace-nowrap text-[length:max(2.5rem,4.1667vw)] uppercase leading-[0.8] [font-family:var(--font-heading)] [font-weight:var(--heading-weight)] lg:mt-0">
-          <p className="text-foreground/40">{modelLabel}</p>
-          <p>{model}</p>
+          <p className="text-foreground/75 font-medium">{modelLabel}</p>
+          <p className="font-bold">{model}</p>
         </div>
       </motion.div>
     </section>
