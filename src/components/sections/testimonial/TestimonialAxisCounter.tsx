@@ -112,7 +112,7 @@ const TestimonialAxisCounter = ({
               <path fill="currentColor" d="M3.5 0h1v8h-1z" />
               <path fill="currentColor" d="M8 3.5v1H0v-1z" />
             </svg>
-            <p aria-hidden="true" className="whitespace-nowrap text-[length:var(--text-label)] leading-none tabular-nums text-foreground/40">{`${pad(current + 1)} / ${pad(items.length)}`}</p>
+            <p aria-hidden="true" className="whitespace-nowrap text-[length:var(--text-label)] leading-none tabular-nums text-foreground/80 font-medium">{`${pad(current + 1)} / ${pad(items.length)}`}</p>
           </motion.div>
 
           <motion.div {...fade(0.15)} ref={emblaRef} className="mt-[clamp(1.5rem,2.6vw,2.5rem)] w-full cursor-grab overflow-hidden active:cursor-grabbing">
@@ -129,7 +129,7 @@ const TestimonialAxisCounter = ({
                   </blockquote>
                   <figcaption className={cn("mt-[clamp(1.5rem,2.6vw,2.5rem)] flex flex-col items-center gap-[0.375rem]", isModel && "lg:items-start")}>
                     <p className="text-[length:var(--text-small)] leading-[1.2]">{item.name}</p>
-                    {item.role && <p className="text-[length:var(--text-small)] leading-[1.2] text-foreground/40">{item.role}</p>}
+                    {item.role && <p className="text-[length:var(--text-small)] leading-[1.2] text-foreground/80 font-medium">{item.role}</p>}
                   </figcaption>
                 </figure>
               ))}

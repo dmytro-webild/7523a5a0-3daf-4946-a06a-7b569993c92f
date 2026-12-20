@@ -119,7 +119,7 @@ const AboutBigTypeStack = ({
   const [left, ...rest] = title.split(" ");
   const right = rest.join(" ");
   const count = lines.length + 1;
-  const muted = dark ? "text-deep-foreground/25" : "text-[var(--tint-3)]";
+  const muted = dark ? "text-deep-foreground/75" : "text-foreground/80";
   const strong = dark ? "text-deep-foreground" : "text-foreground";
 
   return (
@@ -180,7 +180,7 @@ const AboutBigTypeStack = ({
             <WatchProductPhoto
               imageSrc={productImageSrc}
               imageAlt={productImageAlt}
-              className="pointer-events-none absolute left-[54%] top-1/2 z-0 aspect-[3/4] w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-none lg:w-[30%]"
+              className="pointer-events-auto absolute left-[54%] top-1/2 z-0 aspect-[3/4] w-[44%] -translate-x-1/2 -translate-y-1/2 rounded-none lg:w-[30%]"
             />
           )}
           <h2 className="relative z-10 text-[length:min(13.333vw,15cqw)] font-light leading-[0.78] [text-transform:var(--display-case,uppercase)] tracking-normal [font-family:var(--font-heading)]">
@@ -230,7 +230,7 @@ const AboutBigTypeStack = ({
                   <p
                     className={cn(
                       "mb-[clamp(0.6875rem,0.764vw,0.75rem)] text-[length:max(0.75rem,0.8333vw)] leading-none",
-                      dark ? "text-deep-foreground/40" : "text-foreground/40",
+                      dark ? "text-deep-foreground/80 font-semibold" : "text-foreground/80 font-semibold",
                     )}
                   >
                     {item.title}

@@ -91,7 +91,7 @@ const ProductPartsLedger = ({
           viewport={{ once: true, amount: 0.4 }}
           className="text-[length:clamp(3rem,13.33vw,12rem)] [text-transform:var(--display-case,uppercase)] [font-weight:var(--heading-weight)] leading-[0.78] tracking-[var(--heading-tracking)] [font-family:var(--font-heading)]"
         >
-          <div className="text-foreground/20">
+          <div className="text-foreground/75 font-medium">
             <SlideChars text={label} delay={0} reduce={reduce} />
           </div>
           <SlideChars text={title} delay={0.15} reduce={reduce} />
@@ -138,8 +138,8 @@ const ProductPartsLedger = ({
                 </div>
                 {item.title}
               </h3>
-              <p aria-hidden="true" className="ml-auto whitespace-nowrap text-[length:var(--text-small)] text-foreground/20 lg:col-[6/7] lg:ml-0">{String(index + 1).padStart(2, "0")}</p>
-              {item.type && <p className="whitespace-nowrap text-[length:var(--text-small)] text-foreground/20 lg:col-[7/9]">{item.type}</p>}
+              <p aria-hidden="true" className="ml-auto whitespace-nowrap text-[length:var(--text-small)] font-medium text-foreground/75 lg:col-[6/7] lg:ml-0">{String(index + 1).padStart(2, "0")}</p>
+              {item.type && <p className="whitespace-nowrap text-[length:var(--text-small)] font-medium text-foreground/75 lg:col-[7/9]">{item.type}</p>}
               {item.value && <p className="whitespace-nowrap text-right text-[length:var(--text-small)] lg:col-[9/11]">{item.value}</p>}
             </motion.div>
           </motion.li>

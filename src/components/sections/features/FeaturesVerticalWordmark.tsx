@@ -81,7 +81,7 @@ const FeaturesVerticalWordmark = ({
                 transition={{ duration: kit.base, ease: [0.19, 1, 0.22, 1], delay: index * 0.12 }}
                 className="mb-[clamp(1.75rem,2.639vw,2.5rem)] last:mb-0"
               >
-                <p className="mb-[clamp(0.6875rem,0.764vw,0.75rem)] text-[length:max(0.75rem,0.8333vw)] leading-none text-foreground/40">
+                <p className="mb-[clamp(0.6875rem,0.764vw,0.75rem)] text-[length:max(0.75rem,0.8333vw)] leading-none text-foreground/80 font-semibold">
                   {item.title}
                 </p>
                 <p className="text-[length:max(0.75rem,0.8333vw)] leading-[1.2]">{item.description}</p>
