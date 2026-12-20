@@ -653,7 +653,7 @@ function Rig({ store, source, build, look, node, size, finishes, hide, motion: f
       if (!CALM?.matches && root.visible) store.spin += dt * motion.spin;
       const sc = motion.scroll;
       const p = sc && !CALM?.matches ? clamp01(store.smooth / Math.max(1, store.max)) : 0;
-      const wave = Math.sin(p * Math.PI * 2);
+      const wave = Math.cos(p * Math.PI * 3);
       scale = (reach / size) * (1 + Math.sin(p * Math.PI * 3) * (sc?.scale ?? 0));
       root.position.set(
         (spot.x - 0.5 + wave * (sc?.x ?? 0)) * vw * upp + (Math.sin(t * 0.37) * 0.03 * drift + store.px * 0.04 * lean) * reach,
