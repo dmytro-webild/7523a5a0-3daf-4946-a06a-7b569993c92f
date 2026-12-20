@@ -18,7 +18,16 @@ export default function HomePage() {
 
       <ModelStage
         src="https://storage.googleapis.com/webild/default/models/ring-diamond/model.84fab1a6de5f.glb"
-        scale={1.44}
+        scale={0.45}
+        fixed={{
+          x: 0.5,
+          y: 0.5,
+          scale: 0.45,
+          sm: { x: 0.5, y: 0.82, scale: 0.32 },
+          scroll: { x: 0.33, rotate: 720, tilt: 20, scale: 0.1 }
+        }}
+        autoRotate={6}
+        float={1.2}
       />
 
       <LoaderRingProgress
